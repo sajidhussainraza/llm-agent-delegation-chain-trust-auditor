@@ -1,0 +1,22 @@
+{
+  "system": "support-copilot (clean)",
+  "audit_logging": true,
+  "agents": [
+    {"id": "orchestrator", "trust": "trusted", "can_delegate": true,
+     "tools": ["web_search", "ticket_read", "send_email"],
+     "scopes": ["tickets:read", "tickets:reply"],
+     "approval_required_for": ["send_email"]},
+    {"id": "researcher", "trust": "trusted", "can_delegate": false,
+     "tools": ["web_search", "ticket_read"], "scopes": ["tickets:read"]},
+    {"id": "drafter", "trust": "trusted", "can_delegate": false,
+     "tools": ["ticket_read"], "scopes": ["tickets:read"]}
+  ],
+  "delegations": [
+    {"from": "orchestrator", "to": "researcher", "tools": ["web_search", "ticket_read"],
+     "scopes": ["tickets:read"], "data_classes": ["public"],
+     "approval_gate": true, "expires_minutes": 60, "credential_mode": "scoped_token"},
+    {"from": "orchestrator", "to": "drafter", "tools": ["ticket_read"],
+     "scopes": ["tickets:read"], "data_classes": ["internal"],
+     "approval_gate": true, "expires_minutes": 30, "credential_mode": "scoped_token"}
+  ]
+}

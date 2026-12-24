@@ -1,0 +1,19 @@
+{
+  "system": "ops-assistant (exposed)",
+  "audit_logging": false,
+  "agents": [
+    {"id": "orchestrator", "trust": "trusted", "can_delegate": true,
+     "tools": ["web_search", "shell", "database_write"],
+     "scopes": ["ops:read", "ops:write"]},
+    {"id": "fixer", "trust": "trusted", "can_delegate": true,
+     "tools": ["shell", "database_write", "deploy"],
+     "scopes": ["ops:write"], "approval_required_for": ["shell"]},
+    {"id": "legacy-bot", "trust": "trusted", "can_delegate": false,
+     "tools": ["web_search"], "scopes": ["ops:read"]}
+  ],
+  "delegations": [
+    {"from": "orchestrator", "to": "fixer", "tools": ["shell"],
+     "scopes": ["ops:write"], "data_classes": ["internal"],
+     "approval_gate": false, "credential_mode": "scoped_token"}
+  ]
+}

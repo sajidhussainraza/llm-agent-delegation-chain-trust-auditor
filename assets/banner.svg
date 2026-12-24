@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <rect width="1280" height="320" fill="#0b1220"/>
+  <rect x="0" y="308" width="1280" height="12" fill="#f59e0b"/>
+  <text x="64" y="118" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#f8fafc">LLM Agent Delegation Chain</text>
+  <text x="64" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#f59e0b">Trust Auditor</text>
+  <text x="64" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#cbd5e1">Privilege escalation through delegation, caught before production.</text>
+  <text x="64" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#94a3b8">OWASP LLM Top 10 | MITRE ATLAS | Cyber Legends, Lahore</text>
+</svg>

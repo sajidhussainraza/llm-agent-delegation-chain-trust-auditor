@@ -1,0 +1,7 @@
+{
+  "max_delegation_depth": 2,
+  "max_grant_minutes": 240,
+  "require_approval_for_sensitive": true,
+  "require_expiry": true,
+  "require_audit_logging": true
+}

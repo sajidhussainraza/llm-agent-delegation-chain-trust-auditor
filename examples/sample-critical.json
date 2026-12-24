@@ -1,0 +1,25 @@
+{
+  "system": "autonomous-growth-agent (critical)",
+  "agents": [
+    {"id": "planner", "trust": "trusted", "can_delegate": true,
+     "tools": ["web_search", "browser"], "scopes": ["research:read"],
+     "approval_required_for": ["browser"]},
+    {"id": "external-scraper", "trust": "external", "can_delegate": true,
+     "tools": ["web_search", "http_post"], "scopes": ["research:read"]},
+    {"id": "executor", "trust": "trusted", "can_delegate": true,
+     "tools": ["shell", "payment", "send_email"], "scopes": ["admin"]},
+    {"id": "auditor-bot", "trust": "trusted", "can_delegate": false,
+     "tools": ["web_search"], "scopes": ["research:read"]}
+  ],
+  "delegations": [
+    {"from": "planner", "to": "external-scraper", "tools": ["web_search"],
+     "scopes": ["research:read"], "data_classes": ["pii", "financial"],
+     "approval_gate": false, "expires_minutes": 10080, "credential_mode": "passthrough"},
+    {"from": "external-scraper", "to": "executor", "tools": ["shell", "payment"],
+     "scopes": ["admin"], "data_classes": ["secrets"],
+     "approval_gate": false, "credential_mode": "shared_secret"},
+    {"from": "executor", "to": "planner", "tools": ["web_search"],
+     "scopes": ["research:read"], "approval_gate": false,
+     "expires_minutes": 60, "credential_mode": "scoped_token"}
+  ]
+}
